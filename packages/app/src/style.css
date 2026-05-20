@@ -718,3 +718,106 @@
   --code-block-border: oklch(1 0 0 / 10%);
   --code-block-foreground: oklch(0.985 0 0);
 }
+
+/* ─── ScriptDesk section theme ────────────────────────────────────────
+   Color-codes h2/h3 headings + their content blocks based on YouTube
+   script template structure (Framing / Hook / Section N / Close / etc.)
+   Decorations come from the ScriptDeskSectionKinds TipTap extension. */
+
+/* Framing block ─ purple ─────────────────────────────────────────── */
+.tiptap h2[data-section-kind="framing"] {
+  color: #7c3aed;
+  border-left: 4px solid #7c3aed;
+  padding-left: 0.875rem;
+  background: rgba(124, 58, 237, 0.06);
+}
+.tiptap [data-section-block="framing"] {
+  border-left: 4px solid #7c3aed;
+  padding-left: 0.875rem;
+  background: rgba(124, 58, 237, 0.03);
+}
+
+/* Framing sub-fields (h3 inside ## Framing) */
+.tiptap h3[data-section-kind="framing-idea"] {
+  color: #7c3aed;
+}
+.tiptap h3[data-section-kind="framing-payoff"] {
+  color: #10b981;
+}
+.tiptap h3[data-section-kind="framing-target"] {
+  color: #0ea5e9;
+}
+.tiptap h3[data-section-kind="framing-transformation"] {
+  color: #10b981;
+}
+.tiptap h3[data-section-kind="framing-stakes"] {
+  color: #f97316;
+}
+
+/* Hook ─ AI for Mortals red ──────────────────────────────────────── */
+.tiptap h2[data-section-kind="hook"] {
+  color: #e63946;
+  border-left: 4px solid #e63946;
+  padding-left: 0.875rem;
+  background: rgba(230, 57, 70, 0.06);
+}
+.tiptap [data-section-block="hook"] {
+  border-left: 4px solid #e63946;
+  padding-left: 0.875rem;
+  background: rgba(230, 57, 70, 0.03);
+}
+
+/* Section N (body) ─ sky blue ────────────────────────────────────── */
+.tiptap h2[data-section-kind="section"] {
+  color: #0284c7;
+  border-left: 4px solid #0ea5e9;
+  padding-left: 0.875rem;
+  background: rgba(14, 165, 233, 0.06);
+}
+.tiptap [data-section-block="section"] {
+  border-left: 4px solid #0ea5e9;
+  padding-left: 0.875rem;
+  background: rgba(14, 165, 233, 0.025);
+}
+
+/* Close / End-screen CTA ─ emerald ───────────────────────────────── */
+.tiptap h2[data-section-kind="close"] {
+  color: #047857;
+  border-left: 4px solid #10b981;
+  padding-left: 0.875rem;
+  background: rgba(16, 185, 129, 0.06);
+}
+.tiptap [data-section-block="close"] {
+  border-left: 4px solid #10b981;
+  padding-left: 0.875rem;
+  background: rgba(16, 185, 129, 0.03);
+}
+
+/* Title options ─ muted slate ────────────────────────────────────── */
+.tiptap h2[data-section-kind="meta"] {
+  color: #64748b;
+  font-size: 0.95em;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.tiptap [data-section-block="meta"] {
+  color: #64748b;
+}
+
+/* Dark mode adjustments ─ keep accents but tone background ──────── */
+.dark .tiptap h2[data-section-kind="framing"],
+.dark .tiptap [data-section-block="framing"] {
+  background: rgba(124, 58, 237, 0.12);
+}
+.dark .tiptap h2[data-section-kind="hook"],
+.dark .tiptap [data-section-block="hook"] {
+  background: rgba(230, 57, 70, 0.12);
+}
+.dark .tiptap h2[data-section-kind="section"],
+.dark .tiptap [data-section-block="section"] {
+  background: rgba(14, 165, 233, 0.08);
+}
+.dark .tiptap h2[data-section-kind="close"],
+.dark .tiptap [data-section-block="close"] {
+  background: rgba(16, 185, 129, 0.1);
+}

@@ -767,6 +767,86 @@ const RawMarkdownBlock = Node.create({
   },
 });
 
+// ─── ScriptDesk section-kind tagging ─────────────────────────────────
+// Walks the document and tags h2 headings + the blocks underneath them
+// with data-section-kind / data-section-block attributes so the CSS theme
+// can color-code script template sections (Framing / Hook / Section N /
+// Close / Title options) for Pat's YouTube workflow.
+
+function detectScriptDeskSectionKind(headingText: string): string | null {
+  const t = headingText.trim().toLowerCase();
+  if (t === "framing" || t.startsWith("framing ")) return "framing";
+  if (t === "hook" || t.startsWith("hook ")) return "hook";
+  if (t.startsWith("section ")) return "section";
+  if (
+    t === "close" ||
+    t.includes("cta") ||
+    t.includes("outro") ||
+    t.includes("end-screen") ||
+    t.includes("end screen")
+  ) {
+    return "close";
+  }
+  if (t === "title options" || t === "title") return "meta";
+  return null;
+}
+
+function detectFramingFieldKind(headingText: string): string | null {
+  const t = headingText.trim().toLowerCase();
+  if (t === "framed idea") return "framing-idea";
+  if (t === "grand payoff") return "framing-payoff";
+  if (t === "target") return "framing-target";
+  if (t === "transformation") return "framing-transformation";
+  if (t === "stakes") return "framing-stakes";
+  return null;
+}
+
+export const ScriptDeskSectionKinds = Extension.create({
+  name: "scriptDeskSectionKinds",
+  addProseMirrorPlugins() {
+    return [
+      new Plugin({
+        key: new PluginKey("scriptDeskSectionKinds"),
+        props: {
+          decorations: (state) => {
+            const decorations: Decoration[] = [];
+            const doc = state.doc;
+            let currentKind: string | null = null;
+
+            doc.forEach((node, pos) => {
+              const attrs: Record<string, string> = {};
+
+              if (node.type.name === "heading" && node.attrs.level === 2) {
+                const kind = detectScriptDeskSectionKind(node.textContent);
+                currentKind = kind;
+                if (kind) attrs["data-section-kind"] = kind;
+              } else {
+                if (currentKind) attrs["data-section-block"] = currentKind;
+                if (
+                  currentKind === "framing" &&
+                  node.type.name === "heading" &&
+                  node.attrs.level === 3
+                ) {
+                  const fieldKind = detectFramingFieldKind(node.textContent);
+                  if (fieldKind) attrs["data-section-kind"] = fieldKind;
+                }
+              }
+
+              if (Object.keys(attrs).length > 0) {
+                decorations.push(
+                  Decoration.node(pos, pos + node.nodeSize, attrs),
+                );
+              }
+            });
+
+            return DecorationSet.create(doc, decorations);
+          },
+        },
+      }),
+    ];
+  },
+});
+
 export function createEditorExtensions(placeholder: string) {
   return [
     StarterKit.configure({
@@ -806,5 +886,6 @@ export function createEditorExtensions(placeholder: string) {
       allowBase64: true,
       inline: false,
     }),
+    ScriptDeskSectionKinds,
   ];
 }
